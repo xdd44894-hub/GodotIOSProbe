@@ -1,0 +1,9 @@
+**/.godot/
+out/
+*.ipa
+*.p12
+*.mobileprovision
+*.log
+__pycache__/
+*.zip
+*.tpz
