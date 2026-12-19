@@ -3,6 +3,7 @@ set -euo pipefail
 root="$PWD"
 mkdir -p out
 cd out
+export DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer
 xcodebuild -version
 xcrun --sdk iphoneos --show-sdk-version
 version=4.7.2-stable
@@ -39,3 +40,4 @@ xcrun vtool -show-build "$exe" | tee platform.txt
 grep -Eq 'platform +IOS$' platform.txt
 if codesign -dv "$exe" 2>/dev/null; then echo 'Unexpected signature'; exit 1; fi
 shasum -a 256 Orbit.ipa
+
