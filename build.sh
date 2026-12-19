@@ -35,9 +35,10 @@ python3 "$root/verify.py" Orbit.ipa
 app=inspect/Payload/Orbit.app
 exe="$app/$(plutil -extract CFBundleExecutable raw "$app/Info.plist")"
 test -x "$exe"
-lipo -verify_arch arm64 "$exe"
+lipo "$exe" -verify_arch arm64
 xcrun vtool -show-build "$exe" | tee platform.txt
-grep -Eq 'platform +IOS$' platform.txt
+grep -Eq 'platform +IOS[[:space:]]*$' platform.txt
 if codesign -dv "$exe" 2>/dev/null; then echo 'Unexpected signature'; exit 1; fi
 shasum -a 256 Orbit.ipa
+
 
